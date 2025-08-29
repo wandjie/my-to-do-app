@@ -1,0 +1,5 @@
+.todo-text {
+    word-break: break-word;    /* coupe les mots trop longs */
+    overflow-wrap: anywhere;   /* gère le texte long */
+  }
+  

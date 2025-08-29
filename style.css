@@ -1,0 +1,9 @@
+.zg {
+    display: flex;
+}
+
+.zg .btn{
+    height: 40px;
+    width: 50px;
+    margin: 20px;
+}
