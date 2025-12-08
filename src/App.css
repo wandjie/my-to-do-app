@@ -1,5 +1,30 @@
-.todo-text {
-    word-break: break-word;    /* coupe les mots trop longs */
-    overflow-wrap: anywhere;   /* gère le texte long */
-  }
-  
+/* src/App.css */
+body {
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+body.dark-mode .card,
+body.dark-mode .list-group-item,
+body.dark-mode .progress,
+body.dark-mode footer {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+  border-color: #333;
+}
+
+body.dark-mode .text-muted {
+  color: #aaa !important;
+}
+
+/* Bouton thème */
+.theme-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+}

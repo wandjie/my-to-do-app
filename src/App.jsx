@@ -1,91 +1,45 @@
-import React, { useState, useEffect } from "react";
-import TodoForm from "../composant/TodoForm";
-import TodoItem from "../composant/TodoItem";
+// src/App.jsx
+import React, { useState, useEffect } from 'react';
+import Header from './components/Header.jsx';
+import About from './components/About.jsx';
+import Projects from './components/Projects.jsx';
+import Hobbies from './components/Hobbies.jsx';
+import Contact from './components/Contact.jsx';
+import Footer from './components/Footer.jsx';
+//import ParticleBackground from './components/ParticleBackground.jsx';
+import './App.css';
 
 function App() {
-  const [todos, setTodos] = useState(() => {
-    // Charger depuis localStorage
-    const saved = localStorage.getItem("todos");
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [darkMode, setDarkMode] = useState(false);
 
-  const [filter, setFilter] = useState("all"); // all, active, done
-
+  // Charger le thème au démarrage
   useEffect(() => {
-    localStorage.setItem("todos", JSON.stringify(todos));
-  }, [todos]);
+    const saved = localStorage.getItem('darkMode') === 'true';
+    setDarkMode(saved);
+  }, []);
 
-  const addTodo = (text, dueDate, priority) => {
-    if (!text.trim()) return;
-    setTodos([
-      ...todos,
-      { 
-        id: Date.now(),
-        text, 
-        done: false, 
-        dueDate, 
-        priority 
-      }
-    ]);
-  };
-
-  const toggleTodos = (id) => {
-    setTodos(
-      todos.map(todo =>
-        todo.id === id ? { ...todo, done: !todo.done } : todo
-      )
-    );
-  };
-
-  const deleteTodo = (id) => {
-    setTodos(todos.filter(todo => todo.id !== id));
-  };
-
-  const editTodo = (id, newText, newDueDate, newPriority) => {
-    setTodos(
-      todos.map(todo =>
-        todo.id === id ? { ...todo, text: newText, dueDate: newDueDate, priority: newPriority } : todo
-      )
-    );
-  };
-
-  const filteredTodos = todos.filter(todo => {
-    if (filter === "all") return true;
-    if (filter === "active") return !todo.done;
-    if (filter === "done") return todo.done;
-  });
+  // Appliquer la classe au body
+  useEffect(() => {
+    if (darkMode) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+    localStorage.setItem('darkMode', darkMode);
+  }, [darkMode]);
 
   return (
-    <div className="container py-5">
-      <h1 className="text-center mb-4 text-primary">Liste de tâches</h1>
+    <div className={`App ${darkMode ? 'dark-mode' : ''}`}>
+     
 
-      <TodoForm onAddTodos={addTodo} />
-
-      {/* Filtrage */}
-      <div className="d-flex justify-content-center mb-3 gap-2">
-        {["all", "active", "done"].map(f => (
-          <button
-            key={f}
-            className={`btn ${filter === f ? "btn-primary" : "btn-outline-primary"}`}
-            onClick={() => setFilter(f)}
-          >
-            {f === "all" ? "Toutes" : f === "active" ? "À faire" : "Fait"}
-          </button>
-        ))}
-      </div>
-
-      {/* Liste des tâches */}
-      <div>
-        {filteredTodos.map(todo => (
-          <TodoItem
-            key={todo.id}
-            todo={todo}
-            toggleTodos={toggleTodos}
-            deleteTodo={deleteTodo}
-            editTodo={editTodo}
-          />
-        ))}
-      </div>
+      <Header darkMode={darkMode} toggleDarkMode={() => setDarkMode(!darkMode)} />
+      <main className="container my-5">
+        <About />
+        <Projects />
+        <Hobbies />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 }
